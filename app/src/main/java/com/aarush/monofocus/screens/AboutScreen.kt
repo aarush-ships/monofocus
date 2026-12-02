@@ -53,7 +53,7 @@ import com.aarush.monofocus.BuildConfig
 import com.aarush.monofocus.R
 import com.aarush.monofocus.ui.Typography.DMSerif
 
-private const val REPO_URL = "https://github.com/863611045489150/MonoFocus"
+private const val REPO_URL = "https://github.com/aarush-ships/monofocus"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
