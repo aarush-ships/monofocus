@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Keep launcher strictly monochromatic on Android 12+ (no Material You color tinting) -->
+    <color name="ic_launcher_background">#000000</color>
+    <color name="ic_launcher_1">#FFFFFF</color>
+    <color name="ic_launcher_2">#FFFFFF</color>
+
+</resources>

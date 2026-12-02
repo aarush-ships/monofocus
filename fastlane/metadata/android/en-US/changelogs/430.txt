@@ -1,0 +1,5 @@
+- Monochrome interface across light and dark themes
+- Scroll-wheel Pomodoro and rest timer with haptic ticks
+- Pinned study PDFs viewer and allowed apps quick-launch dock
+- Local MP3 focus audio with automatic pause on rest
+- Home screen countdown widget

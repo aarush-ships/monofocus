@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="ic_launcher_background">#000000</color>
+    <color name="ic_launcher_1">#FFFFFF</color>
+    <color name="ic_launcher_2">#FFFFFF</color>
+
+    <color name="mono_light_background">#FFFFFF</color>
+    <color name="mono_light_surface_container">#F5F5F5</color>
+    <color name="mono_light_surface_container_high">#EBEBEB</color>
+    <color name="mono_light_on_surface">#1C1C1C</color>
+    <color name="mono_light_on_surface_variant">#6E6E6E</color>
+    <color name="mono_light_outline">#D1D1D1</color>
+    <color name="mono_light_outline_variant">#E5E5E5</color>
+
+    <color name="mono_dark_background">#000000</color>
+    <color name="mono_dark_surface">#0A0A0A</color>
+    <color name="mono_dark_surface_container">#1C1C1C</color>
+    <color name="mono_dark_surface_container_low">#141414</color>
+    <color name="mono_dark_surface_container_high">#2C2C2C</color>
+    <color name="mono_dark_on_surface">#F5F5F5</color>
+    <color name="mono_dark_on_surface_variant">#8E8E8E</color>
+    <color name="mono_dark_outline">#383838</color>
+
+</resources>
