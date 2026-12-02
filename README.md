@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/aarush-ships/monofocus/actions/workflows/android.yml"><img src="https://github.com/aarush-ships/monofocus/actions/workflows/android.yml/badge.svg" alt="Android CI"></a>
+  <a href="https://github.com/aarush-ships/monofocus/actions/workflows/android.yml"><img src="https://github.com/aarush-ships/monofocus/workflows/Android%20CI/badge.svg" alt="Android CI"></a>
   <img src="https://img.shields.io/badge/Platform-Android%208.0%2B-000000?style=flat&logo=android&logoColor=white" alt="Platform">
   <img src="https://img.shields.io/badge/Version-4.3.0-000000?style=flat" alt="Version">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-000000?style=flat" alt="License"></a>
