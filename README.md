@@ -10,14 +10,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/863611045489150/MonoFocus/actions/workflows/android.yml"><img src="https://img.shields.io/github/actions/workflow/status/863611045489150/MonoFocus/android.yml?style=flat&color=000000&logo=githubactions&logoColor=white&label=CI" alt="Android CI"></a>
+  <a href="https://github.com/aarush-ships/monofocus/actions/workflows/android.yml"><img src="https://github.com/aarush-ships/monofocus/actions/workflows/android.yml/badge.svg" alt="Android CI"></a>
   <img src="https://img.shields.io/badge/Platform-Android%208.0%2B-000000?style=flat&logo=android&logoColor=white" alt="Platform">
   <img src="https://img.shields.io/badge/Version-4.3.0-000000?style=flat" alt="Version">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-000000?style=flat" alt="License"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/863611045489150/MonoFocus/releases"><strong>Download Latest APK &rarr;</strong></a>
+  <a href="https://github.com/aarush-ships/monofocus/releases"><strong>Download Latest APK &rarr;</strong></a>
 </p>
 
 ---
@@ -60,8 +60,8 @@
 
 ### Option 1: GitHub Actions
 
-1. Push to **main** or trigger **Android CI** in the [**Actions**](https://github.com/863611045489150/MonoFocus/actions) tab.
-2. Download the **`app-debug`** or **`app-release`** artifact (or grab the APK from [**Releases**](https://github.com/863611045489150/MonoFocus/releases)).
+1. Push to **main** or trigger **Android CI** in the [**Actions**](https://github.com/aarush-ships/monofocus/actions) tab.
+2. Download the **`app-debug`** or **`app-release`** artifact (or grab the APK from [**Releases**](https://github.com/aarush-ships/monofocus/releases)).
 3. Install the `.apk` on your Android device.
 
 ### Option 2: Build Locally
@@ -69,7 +69,7 @@
 Requirements: JDK 21 and Android SDK Platform 37.
 
 ```bash
-git clone https://github.com/863611045489150/MonoFocus.git
+git clone https://github.com/aarush-ships/monofocus.git
 cd MonoFocus
 ./gradlew assembleDebug
 ```
