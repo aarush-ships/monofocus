@@ -15,12 +15,13 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.unit.dp
 import com.aarush.monofocus.ui.MonoFocusTheme
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.launch
 
 class DebugActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,6 +33,7 @@ class DebugActivity : ComponentActivity() {
         setContent {
             MonoFocusTheme {
                 val clipboard = LocalClipboard.current
+                val scope = rememberCoroutineScope()
 
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Column(Modifier.padding(innerPadding)) {
@@ -42,7 +44,7 @@ class DebugActivity : ComponentActivity() {
                         Row {
                             Button(
                                 onClick = {
-                                    runBlocking {
+                                    scope.launch {
                                         clipboard.setClipEntry(
                                             ClipEntry(
                                                 ClipData.newPlainText(
