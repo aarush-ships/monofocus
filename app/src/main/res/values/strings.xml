@@ -306,6 +306,9 @@
     <string name="links_title">Links</string>
     <string name="source_code">Source Code</string>
     <string name="report_issue">Report Issue</string>
+    <string name="based_on_title">Based on Reef</string>
+    <string name="based_on_description">MonoFocus is built on Reef by Pranav Purwar, an open-source digital-wellbeing app released under the MIT License. Most of this app\'s code comes from Reef.</string>
+    <string name="based_on_link">View Reef on GitHub</string>
     <string name="foss_label">Free and Open Source Software</string>
 
     <!-- App Usage Screen strings -->

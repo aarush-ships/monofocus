@@ -20,6 +20,8 @@
   <a href="https://github.com/aarush-ships/monofocus/releases"><strong>Download Latest APK &rarr;</strong></a>
 </p>
 
+> **Based on [Reef](https://github.com/PranavPurwar/Reef) by Pranav Purwar.** Most of MonoFocus's code comes from Reef, used under the MIT License. MonoFocus adds focus audio, the Study Vault, a countdown widget, a scroll-wheel picker and a monochrome redesign. See [NOTICE.md](NOTICE.md) for what came from where.
+
 ---
 
 <p align="center">
@@ -103,3 +105,10 @@ Developed by **Aarush**. Released under the [MIT License](LICENSE).
 </p>
 
 <p align="center"><sub><strong>Developer tools:</strong> <a href="https://github.com/aarush-ships/mcpfort">MCP Fort</a> · <a href="https://github.com/aarush-ships/branchaudit">BranchAudit</a> · <a href="https://github.com/aarush-ships/jlc-lint">jlc-lint</a><br><strong>Android apps:</strong> <a href="https://github.com/aarush-ships/monoalarm">MonoAlarm</a> · <a href="https://github.com/aarush-ships/MonoSpend">MonoSpend</a> · <a href="https://github.com/aarush-ships/shrinkjet">ShrinkJet</a> · <a href="https://github.com/aarush-ships/SplitSheet">SplitSheet</a><br><strong>Self-hosted:</strong> <a href="https://github.com/aarush-ships/partigo">PartiGo</a></sub></p>
+
+---
+
+## Credits
+
+MonoFocus is a fork of **[Reef](https://github.com/PranavPurwar/Reef)** by Pranav Purwar (MIT). Reef's copyright notice is kept in [LICENSE](LICENSE), and [NOTICE.md](NOTICE.md) lists what MonoFocus changed and added.
+
