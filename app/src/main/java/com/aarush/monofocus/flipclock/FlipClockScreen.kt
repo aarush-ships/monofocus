@@ -31,7 +31,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Contrast
 import androidx.compose.material.icons.rounded.Lightbulb
-import androidx.compose.material.icons.rounded.LightbulbOutline
+import androidx.compose.material.icons.outlined.Lightbulb as LightbulbOffIcon
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Schedule
@@ -471,7 +471,7 @@ fun FlipClockScreen(
                             }
                         ) {
                             Icon(
-                                imageVector = if (lampIntensity > 0f) Icons.Rounded.Lightbulb else Icons.Rounded.LightbulbOutline,
+                                imageVector = if (lampIntensity > 0f) Icons.Rounded.Lightbulb else Icons.Outlined.LightbulbOffIcon,
                                 contentDescription = stringResource(R.string.flip_clock_lamp_glow),
                                 tint = if (lampIntensity > 0f) Color(0xFFFFC850) else pillContent
                             )
