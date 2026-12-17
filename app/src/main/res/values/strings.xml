@@ -446,4 +446,16 @@
     <string name="launch_limit_count">Daily Launch Limit Count</string>
     <string name="launches_suffix">launches</string>
 
+    <!-- Flip Clock -->
+    <string name="flip_clock_title">Flip Clock</string>
+    <string name="flip_clock_subtitle">Fullscreen mechanical desk clock &amp; focus timer</string>
+    <string name="flip_clock_desk_mode">Desk Clock</string>
+    <string name="flip_clock_timer_mode">Focus Timer</string>
+    <string name="flip_clock_no_active_timer">No active focus timer • Tap to start</string>
+    <string name="flip_clock_lamp_glow">Warm Lamp Glow</string>
+    <string name="flip_clock_invert_theme">Switch Light / Dark Face</string>
+    <string name="flip_clock_haptics">Tactile Flip Haptics</string>
+    <string name="flip_clock_style_flip">Flip Clock</string>
+    <string name="flip_clock_style_classic">Classic</string>
+
 </resources>

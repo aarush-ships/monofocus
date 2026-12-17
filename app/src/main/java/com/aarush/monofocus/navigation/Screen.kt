@@ -45,4 +45,7 @@ sealed class Screen {
 
     @Serializable
     data object MindfulLaunchApps : Screen()
+
+    @Serializable
+    data object FlipClock : Screen()
 }

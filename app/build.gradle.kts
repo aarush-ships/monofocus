@@ -14,8 +14,8 @@ android {
         applicationId = "com.aarush.monofocus"
         minSdk = 26
         targetSdk = 37
-        versionCode = 430
-        versionName = "4.3.0"
+        versionCode = 440
+        versionName = "4.4.0"
     }
 
     viewBinding.enable = true

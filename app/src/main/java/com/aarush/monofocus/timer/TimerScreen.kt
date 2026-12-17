@@ -5,6 +5,7 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,6 +36,7 @@ import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Remove
+import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.twotone.PlayArrow
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
@@ -85,10 +87,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.edit
 import androidx.navigation.NavController
 import com.aarush.monofocus.R
 import com.aarush.monofocus.audio.FocusAudioCard
+import com.aarush.monofocus.flipclock.MonoFlipClockView
+import com.aarush.monofocus.flipclock.parseTimerDigits
 import com.aarush.monofocus.navigation.Screen
 import com.aarush.monofocus.ui.Typography.DMSerif
 import com.aarush.monofocus.util.AndroidUtilities.formatTime
@@ -133,7 +138,8 @@ fun TimerContent(
     onResumeTimer: () -> Unit,
     onCancelTimer: () -> Unit,
     onRestartTimer: () -> Unit,
-    onTakeBreak: () -> Unit = {}
+    onTakeBreak: () -> Unit = {},
+    onOpenFlipClock: () -> Unit = {}
 ) {
     val showRunningView = isTimerRunning || isPaused
     var selectedMode by remember {
@@ -161,6 +167,12 @@ fun TimerContent(
                         },
                         actions = {
                             if (!showRunningView) {
+                                IconButton(onClick = onOpenFlipClock) {
+                                    Icon(
+                                        Icons.Rounded.Schedule,
+                                        contentDescription = stringResource(R.string.flip_clock_title)
+                                    )
+                                }
                                 IconButton(onClick = { navController.navigate(Screen.FocusStats) }) {
                                     Icon(
                                         Icons.Outlined.BarChart,
@@ -201,7 +213,8 @@ fun TimerContent(
                         onRestart = onRestartTimer,
                         onTakeBreak = onTakeBreak,
                         onOpenStats = { navController.navigate(Screen.FocusStats) },
-                        onOpenWhitelist = { navController.navigate(Screen.Whitelist) }
+                        onOpenWhitelist = { navController.navigate(Screen.Whitelist) },
+                        onOpenFlipClock = onOpenFlipClock
                     )
                 } else {
                     Column(
@@ -1012,7 +1025,8 @@ fun RunningTimerView(
     onRestart: () -> Unit = {},
     onTakeBreak: () -> Unit = {},
     onOpenStats: () -> Unit = {},
-    onOpenWhitelist: () -> Unit = {}
+    onOpenWhitelist: () -> Unit = {},
+    onOpenFlipClock: () -> Unit = {}
 ) {
     val state by TimerStateManager.state.collectAsState()
     val isCountUpMode = state.isCountUpMode
@@ -1028,6 +1042,7 @@ fun RunningTimerView(
                 isPaused = isPaused,
                 isCountUpMode = isCountUpMode,
                 isBreak = isBreak,
+                isZenMode = true,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(start = 24.dp, end = 24.dp, top = 24.dp, bottom = 180.dp)
@@ -1046,6 +1061,7 @@ fun RunningTimerView(
                 onRestart = onRestart,
                 onTakeBreak = onTakeBreak,
                 onOpenStats = onOpenStats,
+                onOpenFlipClock = onOpenFlipClock,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .padding(horizontal = 16.dp, vertical = 20.dp)
@@ -1068,6 +1084,7 @@ fun RunningTimerView(
                 isPaused = isPaused,
                 isCountUpMode = isCountUpMode,
                 isBreak = isBreak,
+                isZenMode = false,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 16.dp, bottom = 8.dp)
@@ -1086,6 +1103,7 @@ fun RunningTimerView(
                 onRestart = onRestart,
                 onTakeBreak = onTakeBreak,
                 onOpenStats = onOpenStats,
+                onOpenFlipClock = onOpenFlipClock,
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -1106,34 +1124,69 @@ private fun RunningTimerDisplay(
     isPaused: Boolean,
     isCountUpMode: Boolean,
     isBreak: Boolean,
+    isZenMode: Boolean = false,
     modifier: Modifier = Modifier
 ) {
+    val isDark = isSystemInDarkTheme()
+    var useFlipClock by remember {
+        mutableStateOf(prefs.getBoolean("timer_use_flip_clock", true))
+    }
+    val formattedDisplay = if (isCountUpMode && !isBreak) formatTime(state.focusTimeElapsed) else timeLeft
+    val parsedDigits = remember(formattedDisplay) { parseTimerDigits(formattedDisplay) }
+    var flipInitialized by remember { mutableStateOf(false) }
+
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
         modifier = modifier
     ) {
-        if (state.isPomodoroMode) {
-            AssistChip(onClick = {}, label = {
-                Text(
-                    text = stringResource(
-                        if (timerState == "FOCUS") R.string.cycle_count else R.string.pomodoro_tab,
-                        state.currentCycle,
-                        state.totalCycles
-                    )
-                )
-            })
-        } else if (isCountUpMode) {
-            AssistChip(
-                onClick = {},
-                label = { Text(stringResource(R.string.count_up_mode_label)) },
-                leadingIcon = {
-                    Icon(
-                        Icons.AutoMirrored.Rounded.TrendingUp, null, Modifier.size(16.dp)
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (state.isPomodoroMode) {
+                AssistChip(onClick = {}, label = {
+                    Text(
+                        text = stringResource(
+                            if (timerState == "FOCUS") R.string.cycle_count else R.string.pomodoro_tab,
+                            state.currentCycle,
+                            state.totalCycles
+                        )
                     )
                 })
+            } else if (isCountUpMode) {
+                AssistChip(
+                    onClick = {},
+                    label = { Text(stringResource(R.string.count_up_mode_label)) },
+                    leadingIcon = {
+                        Icon(
+                            Icons.AutoMirrored.Rounded.TrendingUp, null, Modifier.size(16.dp)
+                        )
+                    })
+            }
+            AssistChip(
+                onClick = {
+                    useFlipClock = !useFlipClock
+                    flipInitialized = false
+                    prefs.edit { putBoolean("timer_use_flip_clock", useFlipClock) }
+                },
+                label = {
+                    Text(
+                        stringResource(
+                            if (useFlipClock) R.string.flip_clock_style_flip else R.string.flip_clock_style_classic
+                        )
+                    )
+                },
+                leadingIcon = {
+                    Icon(
+                        Icons.Rounded.Schedule,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+            )
         }
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(14.dp))
         Text(
             text = when (timerState) {
                 "SHORT_BREAK", "LONG_BREAK", "COUNT_UP_BREAK" -> stringResource(R.string.short_break_label)
@@ -1143,14 +1196,50 @@ private fun RunningTimerDisplay(
             color = if (isBreak) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary,
             fontWeight = FontWeight.Bold
         )
-        Text(
-            text = if (isCountUpMode && !isBreak) formatTime(state.focusTimeElapsed) else timeLeft,
-            fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center,
-            fontFamily = DMSerif,
-            fontSize = 112.sp,
-            lineHeight = 120.sp
-        )
+        Spacer(Modifier.height(12.dp))
+        if (useFlipClock) {
+            AndroidView(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(if (isZenMode) 220.dp else 164.dp),
+                factory = { ctx ->
+                    MonoFlipClockView(ctx).apply {
+                        setCompactMode(true)
+                        setDarkTheme(isDark, transparentBackground = true)
+                        setHapticsEnabled(false)
+                        setValues(
+                            first = parsedDigits.first,
+                            second = parsedDigits.second,
+                            third = parsedDigits.third,
+                            amPm = null,
+                            animate = false,
+                            isDecreasing = !isCountUpMode || isBreak
+                        )
+                        flipInitialized = true
+                    }
+                },
+                update = { view ->
+                    view.setDarkTheme(isDark, transparentBackground = true)
+                    view.setValues(
+                        first = parsedDigits.first,
+                        second = parsedDigits.second,
+                        third = parsedDigits.third,
+                        amPm = null,
+                        animate = flipInitialized,
+                        isDecreasing = !isCountUpMode || isBreak
+                    )
+                }
+            )
+        } else {
+            Text(
+                text = formattedDisplay,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+                fontFamily = DMSerif,
+                fontSize = 112.sp,
+                lineHeight = 120.sp
+            )
+        }
 
         if (isCountUpMode && !isBreak) {
             Spacer(modifier = Modifier.height(16.dp))
@@ -1196,6 +1285,7 @@ private fun RunningTimerControlsBlock(
     onRestart: () -> Unit,
     onTakeBreak: () -> Unit,
     onOpenStats: () -> Unit,
+    onOpenFlipClock: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -1206,6 +1296,17 @@ private fun RunningTimerControlsBlock(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.End
         ) {
+            IconButton(
+                onClick = onOpenFlipClock,
+                modifier = Modifier.size(52.dp),
+                shapes = IconButtonDefaults.shapes()
+            ) {
+                Icon(
+                    Icons.Rounded.Schedule,
+                    contentDescription = stringResource(R.string.flip_clock_title)
+                )
+            }
+            Spacer(Modifier.width(8.dp))
             IconButton(
                 onClick = onOpenStats,
                 modifier = Modifier.size(52.dp),

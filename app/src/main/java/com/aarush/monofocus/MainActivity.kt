@@ -101,6 +101,7 @@ import com.aarush.monofocus.screens.WhitelistScreenWrapper
 import com.aarush.monofocus.timer.TimerConfig
 import com.aarush.monofocus.timer.TimerContent
 import com.aarush.monofocus.timer.TimerStateManager
+import com.aarush.monofocus.flipclock.FlipClockScreen
 import com.aarush.monofocus.ui.MonoFocusTheme
 import com.aarush.monofocus.util.AndroidUtilities
 import com.aarush.monofocus.util.AppLimits
@@ -408,6 +409,7 @@ class MainActivity : ComponentActivity() {
                                 },
                                 onNavigateToWebsiteBlocklist = { navController.navigate(Screen.WebsiteBlocklist) },
                                 onNavigateToMindfulLaunch = { navController.navigate(Screen.MindfulLaunch) },
+                                onNavigateToFlipClock = { navController.navigate(Screen.FlipClock) },
                                 onNavigateToIntro = {
                                     startActivity(
                                         Intent(
@@ -444,7 +446,8 @@ class MainActivity : ComponentActivity() {
                                 onResumeTimer = { resumeFocusMode() },
                                 onCancelTimer = { cancelFocusMode() },
                                 onRestartTimer = { restartFocusMode() },
-                                onTakeBreak = { takeBreak() }
+                                onTakeBreak = { takeBreak() },
+                                onOpenFlipClock = { navController.navigate(Screen.FlipClock) }
                             )
                         }
 
@@ -568,6 +571,17 @@ class MainActivity : ComponentActivity() {
 
                         composable<Screen.WebsiteBlocklist> {
                             WebsiteBlocklistScreen(onBackPressed = { navController.popBackStack() })
+                        }
+
+                        composable<Screen.FlipClock> {
+                            FlipClockScreen(
+                                currentTimeLeft = currentTimeLeft,
+                                currentTimerState = currentTimerState,
+                                onBackPressed = { navController.popBackStack() },
+                                onPauseTimer = { pauseFocusMode() },
+                                onResumeTimer = { resumeFocusMode() },
+                                onOpenTimerSetup = { navController.navigate(Screen.Timer) }
+                            )
                         }
 
                         composable<Screen.MindfulLaunch> {
