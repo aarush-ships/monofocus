@@ -1,0 +1,2 @@
+* Flip Clock: fullscreen desk clock and focus timer with flipping digits
+* Switch the timer between the flip display and the classic display

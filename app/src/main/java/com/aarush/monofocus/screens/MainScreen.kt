@@ -39,6 +39,7 @@ import androidx.compose.material.icons.rounded.HourglassEmpty
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.Card
@@ -94,6 +95,7 @@ fun HomeContent(
     onNavigateToWhitelist: () -> Unit,
     onNavigateToWebsiteBlocklist: () -> Unit,
     onNavigateToMindfulLaunch: () -> Unit,
+    onNavigateToFlipClock: () -> Unit = {},
     onNavigateToIntro: () -> Unit,
     onRequestAccessibility: () -> Unit,
     @Suppress("UNUSED_PARAMETER") slideProgress: Float = 0f,
@@ -311,7 +313,7 @@ fun HomeContent(
                     subtitle = stringResource(R.string.sample_routine),
                     icon = Icons.AutoMirrored.Rounded.EventNote,
                     index = 0,
-                    totalItems = 4,
+                    totalItems = 5,
                     onClick = onNavigateToRoutines
                 )
 
@@ -320,7 +322,7 @@ fun HomeContent(
                     subtitle = stringResource(R.string.website_blocklist_desc),
                     icon = Icons.Rounded.Public,
                     index = 1,
-                    totalItems = 4,
+                    totalItems = 5,
                     onClick = onNavigateToWebsiteBlocklist
                 )
 
@@ -337,7 +339,7 @@ fun HomeContent(
                     },
                     icon = Icons.Rounded.HourglassEmpty,
                     index = 2,
-                    totalItems = 4,
+                    totalItems = 5,
                     iconTint = if (isMindfulLaunchEnabled) MaterialTheme.colorScheme.primary
                     else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
                     onClick = onNavigateToMindfulLaunch
@@ -356,11 +358,21 @@ fun HomeContent(
                         else -> Icons.Rounded.Timer
                     },
                     index = 3,
-                    totalItems = 4,
+                    totalItems = 5,
                     titleColor = if (isTimerActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                     iconTint = if (isTimerActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
                     trailingTint = if (isTimerActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                     onClick = onNavigateToTimer
+                )
+
+                HomeNavigationRow(
+                    title = stringResource(R.string.flip_clock_title),
+                    subtitle = stringResource(R.string.flip_clock_subtitle),
+                    icon = Icons.Rounded.Schedule,
+                    index = 4,
+                    totalItems = 5,
+                    iconTint = MaterialTheme.colorScheme.primary,
+                    onClick = onNavigateToFlipClock
                 )
             }
             Spacer(Modifier.height(28.dp))
