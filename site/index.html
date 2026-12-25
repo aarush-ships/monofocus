@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MonoFocus — monochrome focus app for Android</title>
+<meta name="description" content="MonoFocus is a calm, monochrome Android focus app with timers, app and website blocking, a PDF Study Vault and focus audio. Based on Reef.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MonoFocus — monochrome focus app for Android">
+<meta property="og:description" content="MonoFocus is a calm, monochrome Android focus app with timers, app and website blocking, a PDF Study Vault and focus audio. Based on Reef.">
+<meta property="og:url" content="https://aarush-ships.github.io/monofocus/">
+
+<meta name="theme-color" content="#f6f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://aarush-ships.github.io/monofocus/">
+<link rel="icon" href="./monofocus-icon.svg">
+<link rel="preload" href="./fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){try{var t=localStorage.getItem('theme')}catch(e){}if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="back" href="https://aarush-ships.github.io/"><span class="long">← aarush-ships.github.io</span><span class="short">← Home</span></a>
+<span class="name">monofocus</span>
+<span class="spacer"></span>
+<a class="gh" href="https://github.com/aarush-ships/monofocus">GitHub</a>
+<button class="toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<h1>MonoFocus</h1>
+<p class="lede">A calm, monochrome focus app for Android. One task. One timer.</p>
+<p class="sub">Based on <a href="https://github.com/PranavPurwar/Reef">Reef</a> by Pranav Purwar.</p>
+<div class="actions">
+<a class="btn primary" href="https://github.com/aarush-ships/monofocus/releases/latest">Download APK</a>
+<a class="btn" href="https://github.com/aarush-ships/monofocus">View on GitHub</a>
+</div></div></section>
+<section id="preview"><div class="wrap"><h2>Preview</h2><div class="shots phone"><figure><img src="./img/home.webp" alt="MonoFocus home screen" width="1080" height="2400" loading="lazy" decoding="async"><figcaption>Home</figcaption></figure><figure><img src="./img/timer.webp" alt="MonoFocus timer picker with scroll wheels" width="1080" height="2400" loading="lazy" decoding="async"><figcaption>Focus timer</figcaption></figure><figure><img src="./img/running.webp" alt="MonoFocus during an active focus session" width="1080" height="2400" loading="lazy" decoding="async"><figcaption>Active session</figcaption></figure><figure><img src="./img/whitelist.webp" alt="MonoFocus allowed apps list" width="1080" height="2400" loading="lazy" decoding="async"><figcaption>Allowed apps</figcaption></figure></div></div></section>
+<section id="credit"><div class="wrap"><h2>Credit</h2><p>Most of MonoFocus's code comes from <a href="https://github.com/PranavPurwar/Reef">Reef</a> by Pranav Purwar, used under the MIT License. MonoFocus adds focus audio, the Study Vault, a countdown widget, a scroll-wheel picker and a monochrome redesign. <a href="https://github.com/aarush-ships/monofocus/blob/main/NOTICE.md">NOTICE.md</a> lists what came from where.</p></div></section>
+<section id="how"><div class="wrap"><h2>Features</h2><dl class="rows"><div class="row"><dt>Timers</dt><dd>Simple, Pomodoro and count-up timers with scroll-wheel pickers and haptic ticks.</dd></div><div class="row"><dt>Blocking</dt><dd>Strict Mode blocks every app and website that isn't whitelisted. Daily per-app limits, scheduled routines and a mindful pause before opening distracting apps.</dd></div><div class="row"><dt>Study tools</dt><dd>A Study Vault to pin and read PDFs during a session, an allowed-apps dock on the focus screen, and local MP3 focus audio that pauses on rest.</dd></div><div class="row"><dt>Widget & stats</dt><dd>A home-screen widget with a live countdown, plus session history and screen-time stats.</dd></div><div class="row"><dt>Permissions</dt><dd>Accessibility (to block apps and sites), Usage Access (screen time and limits) and Notifications. Data stays on the device.</dd></div></dl></div></section>
+<section id="install"><div class="wrap"><h2>Download</h2><p>Grab <code>MonoFocus-*-debug.apk</code> from the <a href="https://github.com/aarush-ships/monofocus/releases/latest">latest release</a> and install it on Android 8.0 or newer. The release APK there is unsigned.</p><p class="term-label">Build from source · JDK 21, Android SDK 37</p><pre><code><span class="p">$ </span>git clone https://github.com/aarush-ships/monofocus.git
+<span class="p">$ </span>cd monofocus
+<span class="p">$ </span>./gradlew assembleDebug</code></pre></div></section>
+</main>
+<footer><div class="wrap">
+<span>MonoFocus by Aarush Gupta</span>
+<a href="https://github.com/aarush-ships/monofocus">Source on GitHub</a>
+<a href="https://aarush-ships.github.io/">aarush-ships.github.io</a>
+<a href="mailto:hello.aarush.ships@gmail.com">hello.aarush.ships@gmail.com</a>
+</div></footer>
+<script src="./theme.js"></script>
+</body>
+</html>
